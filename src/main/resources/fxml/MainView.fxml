@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.kaoflow.ui.MainController"
+            styleClass="root-pane"
+            prefWidth="1280" prefHeight="800">
+
+    <fx:define>
+        <ToggleGroup fx:id="navGroup"/>
+    </fx:define>
+
+    <!-- ══ Left Sidebar ══ -->
+    <left>
+        <VBox styleClass="sidebar" spacing="4" prefWidth="200">
+            <padding><Insets top="20" bottom="20" left="12" right="12"/></padding>
+
+            <!-- Logo -->
+            <HBox styleClass="logo-box" alignment="CENTER_LEFT" spacing="10">
+                <Label text="⚡" styleClass="logo-icon"/>
+                <VBox>
+                    <Label text="kaoFlow" styleClass="logo-title"/>
+                    <Label text="Signal Platform" styleClass="logo-sub"/>
+                </VBox>
+            </HBox>
+
+            <Separator styleClass="sidebar-sep">
+                <VBox.margin><Insets top="10" bottom="10"/></VBox.margin>
+            </Separator>
+
+            <!-- Nav buttons -->
+            <ToggleButton fx:id="btnDashboard"  text="  Dashboard"  styleClass="nav-btn" maxWidth="Infinity" toggleGroup="$navGroup" selected="true"/>
+            <ToggleButton fx:id="btnSignals"    text="  Signals"    styleClass="nav-btn" maxWidth="Infinity" toggleGroup="$navGroup"/>
+            <ToggleButton fx:id="btnSubscribers" text="  Subscribers" styleClass="nav-btn" maxWidth="Infinity" toggleGroup="$navGroup"/>
+            <ToggleButton fx:id="btnAnalytics"  text="  Analytics"  styleClass="nav-btn" maxWidth="Infinity" toggleGroup="$navGroup"/>
+            <ToggleButton fx:id="btnSettings"   text="  Settings"   styleClass="nav-btn" maxWidth="Infinity" toggleGroup="$navGroup"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Status indicator -->
+            <HBox spacing="8" alignment="CENTER_LEFT" styleClass="status-box">
+                <Label fx:id="wsStatusDot" text="●" styleClass="dot-offline"/>
+                <Label fx:id="wsStatusLabel" text="Connecting..." styleClass="status-label"/>
+            </HBox>
+            <Label fx:id="botStatusLabel" text="Bot: inactive" styleClass="status-label-small"/>
+        </VBox>
+    </left>
+
+    <!-- ══ Main content area (swapped by navigation) ══ -->
+    <center>
+        <StackPane fx:id="contentPane" styleClass="content-pane"/>
+    </center>
+
+</BorderPane>

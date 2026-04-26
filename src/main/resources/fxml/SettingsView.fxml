@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kaoflow.ui.SettingsController"
+      styleClass="view-root" spacing="20">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <Label text="Settings" styleClass="view-title"/>
+
+    <ScrollPane fitToWidth="true" styleClass="scroll-dark">
+        <VBox spacing="20">
+            <padding><Insets top="8" right="8" bottom="8" left="8"/></padding>
+
+            <!-- Database -->
+            <VBox styleClass="settings-section" spacing="12">
+                <Label text="Database" styleClass="settings-section-title"/>
+                <GridPane hgap="16" vgap="10">
+                    <Label text="Host:"     GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <TextField fx:id="dbHost"     GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="field-input" prefWidth="250"/>
+                    <Label text="Port:"     GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <TextField fx:id="dbPort"     GridPane.columnIndex="3" GridPane.rowIndex="0" styleClass="field-input" prefWidth="80"/>
+                    <Label text="Database:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <TextField fx:id="dbName"     GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="field-input"/>
+                    <Label text="Username:" GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <TextField fx:id="dbUser"     GridPane.columnIndex="3" GridPane.rowIndex="1" styleClass="field-input"/>
+                    <Label text="Password:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+                    <PasswordField fx:id="dbPassword" GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="field-input"/>
+                    <Button text="Test Connection" GridPane.columnIndex="3" GridPane.rowIndex="2"
+                            styleClass="btn-secondary" onAction="#onTestDb"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Telegram Bot -->
+            <VBox styleClass="settings-section" spacing="12">
+                <Label text="Telegram Bot" styleClass="settings-section-title"/>
+                <GridPane hgap="16" vgap="10">
+                    <Label text="Bot Token:"    GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <TextField fx:id="botToken"    GridPane.columnIndex="1" GridPane.rowIndex="0" styleClass="field-input" prefWidth="350"/>
+                    <Label text="Bot Username:" GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <TextField fx:id="botUsername"  GridPane.columnIndex="1" GridPane.rowIndex="1" styleClass="field-input"/>
+                    <Label text="Admin IDs:"    GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+                    <TextField fx:id="adminIds"    GridPane.columnIndex="1" GridPane.rowIndex="2" styleClass="field-input"
+                               promptText="Comma-separated Telegram IDs"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Signal parameters -->
+            <VBox styleClass="settings-section" spacing="12">
+                <Label text="Signal Parameters" styleClass="settings-section-title"/>
+                <GridPane hgap="16" vgap="10">
+                    <Label text="Min Confidence %:" GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <Spinner fx:id="minConfidence"  GridPane.columnIndex="1" GridPane.rowIndex="0" min="1" max="100" initialValue="65" styleClass="spinner-dark"/>
+                    <Label text="Cooldown (min):"   GridPane.columnIndex="2" GridPane.rowIndex="0" styleClass="field-label"/>
+                    <Spinner fx:id="cooldownMins"   GridPane.columnIndex="3" GridPane.rowIndex="0" min="1" max="1440" initialValue="30" styleClass="spinner-dark"/>
+                    <Label text="RSI Oversold:"     GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <Spinner fx:id="rsiOversold"    GridPane.columnIndex="1" GridPane.rowIndex="1" min="5" max="50" initialValue="30" styleClass="spinner-dark"/>
+                    <Label text="RSI Overbought:"   GridPane.columnIndex="2" GridPane.rowIndex="1" styleClass="field-label"/>
+                    <Spinner fx:id="rsiOverbought"  GridPane.columnIndex="3" GridPane.rowIndex="1" min="50" max="95" initialValue="70" styleClass="spinner-dark"/>
+                </GridPane>
+            </VBox>
+
+            <!-- Active pairs -->
+            <VBox styleClass="settings-section" spacing="12">
+                <Label text="Active Trading Pairs" styleClass="settings-section-title"/>
+                <TextField fx:id="activePairs" styleClass="field-input"
+                           promptText="BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT"/>
+                <Label text="Comma-separated symbols. Restart required to apply." styleClass="hint-label"/>
+            </VBox>
+
+            <!-- Buttons -->
+            <HBox spacing="12">
+                <Button text="Save Settings" styleClass="btn-primary" onAction="#onSave"/>
+                <Button text="↺ Reset to Defaults" styleClass="btn-secondary" onAction="#onReset"/>
+                <Label fx:id="saveStatusLabel" text="" styleClass="status-label"/>
+            </HBox>
+        </VBox>
+    </ScrollPane>
+</VBox>

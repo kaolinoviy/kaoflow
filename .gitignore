@@ -1,0 +1,27 @@
+# Build output
+target/
+
+# Logs
+logs/
+*.log
+
+# Config with secrets — use config.properties.example as template
+src/main/resources/config.properties
+
+# Exports
+exports/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+*.classpath
+*.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Maven wrapper logs
+.mvn/timing.properties

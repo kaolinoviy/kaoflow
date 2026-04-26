@@ -1,0 +1,36 @@
+# kaoFlow Configuration — Copy this file to config.properties and fill in your values
+
+# Database
+db.host=localhost
+db.port=3306
+db.name=kaoflow
+db.username=root
+db.password=YOUR_MYSQL_PASSWORD
+db.pool.size=10
+db.pool.min-idle=2
+db.pool.connection-timeout=30000
+
+# Telegram Bot
+bot.token=YOUR_BOT_TOKEN_HERE
+bot.username=YOUR_BOT_USERNAME_HERE
+bot.admin.ids=YOUR_TELEGRAM_ID_HERE
+
+# Binance WebSocket
+binance.ws.url=wss://stream.binance.com:9443/stream
+binance.rest.url=https://api.binance.com/api/v3
+
+# Trading Pairs to monitor (comma-separated)
+pairs=BTCUSDT,ETHUSDT,SOLUSDT,BNBUSDT,XRPUSDT
+
+# Signal settings
+signal.min.confidence=65
+signal.cooldown.minutes=30
+signal.rsi.oversold=30
+signal.rsi.overbought=70
+
+# Export settings
+export.dir=exports
+
+# App
+app.name=kaoFlow
+app.version=1.0.0

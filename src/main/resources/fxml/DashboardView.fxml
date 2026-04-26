@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.canvas.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kaoflow.ui.DashboardController"
+      styleClass="view-root" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="16">
+        <Label text="Dashboard" styleClass="view-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Label fx:id="lastUpdatedLabel" text="Live" styleClass="live-badge"/>
+        <Button fx:id="refreshBtn" text="⟳ Refresh" styleClass="btn-secondary" onAction="#onRefresh"/>
+    </HBox>
+
+    <!-- Stats cards row -->
+    <HBox spacing="16" fillHeight="true">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total Signals" styleClass="stat-label"/>
+            <Label fx:id="totalSignalsLabel" text="—" styleClass="stat-value"/>
+            <Label fx:id="activeSignalsLabel" text="0 active" styleClass="stat-sub"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Win Rate" styleClass="stat-label"/>
+            <Label fx:id="winRateLabel" text="—" styleClass="stat-value-green"/>
+            <Label fx:id="tpSlLabel" text="TP: 0 / SL: 0" styleClass="stat-sub"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Avg P&amp;L" styleClass="stat-label"/>
+            <Label fx:id="avgPnlLabel" text="—" styleClass="stat-value-green"/>
+            <Label text="per closed signal" styleClass="stat-sub"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Subscribers" styleClass="stat-label"/>
+            <Label fx:id="subscribersLabel" text="—" styleClass="stat-value"/>
+            <Label fx:id="activeSubsLabel" text="0 active" styleClass="stat-sub"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Revenue" styleClass="stat-label"/>
+            <Label fx:id="revenueLabel" text="—" styleClass="stat-value-green"/>
+            <Label text="total confirmed" styleClass="stat-sub"/>
+        </VBox>
+    </HBox>
+
+    <!-- Markets row -->
+    <HBox spacing="16">
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="Live Markets" styleClass="card-title"/>
+            <TableView fx:id="marketsTable" styleClass="markets-table" prefHeight="200">
+                <columns>
+                    <TableColumn fx:id="colSymbol" text="Pair"    prefWidth="100" styleClass="col-symbol"/>
+                    <TableColumn fx:id="colPrice"  text="Price"   prefWidth="130"/>
+                    <TableColumn fx:id="colChange" text="24h %"   prefWidth="90"/>
+                    <TableColumn fx:id="colVolume" text="Volume"  prefWidth="110"/>
+                </columns>
+                <placeholder><Label text="Loading market data..." styleClass="placeholder-label"/></placeholder>
+            </TableView>
+        </VBox>
+    </HBox>
+
+    <!-- Recent signals + chart row -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- Active signals list -->
+        <VBox styleClass="card" spacing="8" prefWidth="380">
+            <HBox alignment="CENTER_LEFT">
+                <Label text="Active Signals" styleClass="card-title"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Button text="+ New Signal" styleClass="btn-primary" onAction="#onCreateSignal"/>
+            </HBox>
+            <ListView fx:id="activeSignalsList" styleClass="signals-list" VBox.vgrow="ALWAYS"/>
+        </VBox>
+
+        <!-- Candlestick chart canvas -->
+        <VBox styleClass="card" spacing="8" HBox.hgrow="ALWAYS">
+            <HBox alignment="CENTER_LEFT" spacing="12">
+                <Label text="Chart" styleClass="card-title"/>
+                <ComboBox fx:id="chartPairCombo" styleClass="combo-dark" prefWidth="130"/>
+                <ComboBox fx:id="chartIntervalCombo" styleClass="combo-dark" prefWidth="80"/>
+                <Region HBox.hgrow="ALWAYS"/>
+            </HBox>
+            <Canvas fx:id="candleChart" width="600" height="300" VBox.vgrow="ALWAYS"/>
+        </VBox>
+    </HBox>
+
+</VBox>

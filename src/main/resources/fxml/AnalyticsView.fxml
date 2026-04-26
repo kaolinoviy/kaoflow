@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kaoflow.ui.AnalyticsController"
+      styleClass="view-root" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Analytics" styleClass="view-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <DatePicker fx:id="dateFrom" styleClass="date-picker-dark" promptText="From"/>
+        <DatePicker fx:id="dateTo"   styleClass="date-picker-dark" promptText="To"/>
+        <Button text="Apply" styleClass="btn-primary" onAction="#onApplyFilter"/>
+        <Button text="Export Report" styleClass="btn-secondary" onAction="#onExportReport"/>
+    </HBox>
+
+    <!-- Top summary stats -->
+    <HBox spacing="16">
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Win Rate" styleClass="stat-label"/>
+            <Label fx:id="winRateLbl" text="—" styleClass="stat-value-green"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Avg Win" styleClass="stat-label"/>
+            <Label fx:id="avgWinLbl" text="—" styleClass="stat-value-green"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Avg Loss" styleClass="stat-label"/>
+            <Label fx:id="avgLossLbl" text="—" styleClass="stat-value-red"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Total P&amp;L" styleClass="stat-label"/>
+            <Label fx:id="totalPnlLbl" text="—" styleClass="stat-value-green"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Best Signal" styleClass="stat-label"/>
+            <Label fx:id="bestSignalLbl" text="—" styleClass="stat-value-green"/>
+        </VBox>
+        <VBox styleClass="stat-card" HBox.hgrow="ALWAYS">
+            <Label text="Worst Signal" styleClass="stat-label"/>
+            <Label fx:id="worstSignalLbl" text="—" styleClass="stat-value-red"/>
+        </VBox>
+    </HBox>
+
+    <!-- Charts row -->
+    <HBox spacing="16" VBox.vgrow="ALWAYS">
+        <!-- P&L over time -->
+        <VBox styleClass="card" HBox.hgrow="ALWAYS" spacing="8">
+            <Label text="Cumulative P&amp;L" styleClass="card-title"/>
+            <LineChart fx:id="pnlChart" styleClass="chart-dark"
+                       VBox.vgrow="ALWAYS" animated="false" createSymbols="false" legendVisible="false">
+                <xAxis><CategoryAxis styleClass="axis-dark"/></xAxis>
+                <yAxis><NumberAxis styleClass="axis-dark"/></yAxis>
+            </LineChart>
+        </VBox>
+
+        <!-- Win/Loss pie -->
+        <VBox styleClass="card" spacing="8" prefWidth="280">
+            <Label text="Win / Loss Ratio" styleClass="card-title"/>
+            <PieChart fx:id="winLossPie" styleClass="pie-dark" VBox.vgrow="ALWAYS"
+                      animated="false" legendVisible="true"/>
+        </VBox>
+    </HBox>
+
+    <!-- Signals per pair bar chart -->
+    <VBox styleClass="card" spacing="8" prefHeight="220">
+        <Label text="Signals per Pair" styleClass="card-title"/>
+        <BarChart fx:id="pairBarChart" styleClass="chart-dark" prefHeight="200"
+                  animated="false" legendVisible="false">
+            <xAxis><CategoryAxis styleClass="axis-dark"/></xAxis>
+            <yAxis><NumberAxis styleClass="axis-dark"/></yAxis>
+        </BarChart>
+    </VBox>
+
+</VBox>

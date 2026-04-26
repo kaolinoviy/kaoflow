@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kaoflow.ui.CreateSignalController"
+      styleClass="dialog-root" spacing="16" prefWidth="480">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <fx:define>
+        <ToggleGroup fx:id="typeGroup"/>
+    </fx:define>
+
+    <Label text="Create New Signal" styleClass="dialog-title"/>
+
+    <GridPane hgap="16" vgap="14">
+        <Label text="Pair:"       GridPane.columnIndex="0" GridPane.rowIndex="0" styleClass="field-label"/>
+        <ComboBox fx:id="pairCombo" GridPane.columnIndex="1" GridPane.rowIndex="0"
+                  styleClass="combo-dark" prefWidth="200" editable="true"/>
+
+        <Label text="Type:"       GridPane.columnIndex="0" GridPane.rowIndex="1" styleClass="field-label"/>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="1" spacing="8">
+            <ToggleButton text="LONG"  fx:id="btnLong"  styleClass="type-btn-long"  toggleGroup="$typeGroup" selected="true"/>
+            <ToggleButton text="SHORT" fx:id="btnShort" styleClass="type-btn-short" toggleGroup="$typeGroup"/>
+        </HBox>
+
+        <Label text="Entry Price:" GridPane.columnIndex="0" GridPane.rowIndex="2" styleClass="field-label"/>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="2" spacing="8">
+            <TextField fx:id="entryPrice" styleClass="field-input" prefWidth="170" promptText="0.00"/>
+            <Button text="Use Live" styleClass="btn-secondary-small" onAction="#onUseLivePrice"/>
+        </HBox>
+
+        <Label text="Take Profit:" GridPane.columnIndex="0" GridPane.rowIndex="3" styleClass="field-label"/>
+        <TextField fx:id="takeProfit" GridPane.columnIndex="1" GridPane.rowIndex="3"
+                   styleClass="field-input" prefWidth="200" promptText="0.00"/>
+
+        <Label text="Stop Loss:"  GridPane.columnIndex="0" GridPane.rowIndex="4" styleClass="field-label"/>
+        <TextField fx:id="stopLoss" GridPane.columnIndex="1" GridPane.rowIndex="4"
+                   styleClass="field-input" prefWidth="200" promptText="0.00"/>
+
+        <Label text="Leverage:"   GridPane.columnIndex="0" GridPane.rowIndex="5" styleClass="field-label"/>
+        <Spinner fx:id="leverage" GridPane.columnIndex="1" GridPane.rowIndex="5"
+                 min="1" max="100" initialValue="1" styleClass="spinner-dark" prefWidth="100"/>
+
+        <Label text="Confidence:" GridPane.columnIndex="0" GridPane.rowIndex="6" styleClass="field-label"/>
+        <HBox GridPane.columnIndex="1" GridPane.rowIndex="6" spacing="8" alignment="CENTER_LEFT">
+            <Slider fx:id="confidenceSlider" min="1" max="100" value="70"
+                    styleClass="slider-dark" prefWidth="150" showTickLabels="true" majorTickUnit="25"/>
+            <Label fx:id="confidenceLabel" text="70%" styleClass="field-label"/>
+        </HBox>
+
+        <Label text="Notes:"      GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="field-label"/>
+        <TextArea fx:id="notes"   GridPane.columnIndex="1" GridPane.rowIndex="7"
+                  styleClass="field-input" prefWidth="200" prefHeight="60" promptText="Optional notes..."/>
+    </GridPane>
+
+    <!-- R/R preview -->
+    <HBox styleClass="rr-preview" spacing="16">
+        <Label text="R/R Ratio:" styleClass="field-label"/>
+        <Label fx:id="rrLabel"   text="—" styleClass="stat-value-green"/>
+        <Label text="Potential P&amp;L:" styleClass="field-label"/>
+        <Label fx:id="potentialPnlLabel" text="—" styleClass="stat-value-green"/>
+    </HBox>
+
+    <Separator/>
+
+    <HBox spacing="12" alignment="CENTER_RIGHT">
+        <Button text="Cancel" styleClass="btn-secondary" onAction="#onCancel"/>
+        <Button text="Publish Signal" styleClass="btn-primary" onAction="#onPublish"/>
+    </HBox>
+</VBox>

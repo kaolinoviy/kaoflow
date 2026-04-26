@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.kaoflow.ui.SignalsController"
+      styleClass="view-root" spacing="16">
+    <padding><Insets top="24" right="24" bottom="24" left="24"/></padding>
+
+    <!-- Header -->
+    <HBox alignment="CENTER_LEFT" spacing="12">
+        <Label text="Signals" styleClass="view-title"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ComboBox fx:id="filterStatus" promptText="All Statuses" styleClass="combo-dark" prefWidth="150"/>
+        <ComboBox fx:id="filterPair" promptText="All Pairs" styleClass="combo-dark" prefWidth="130"/>
+        <Button text="Export CSV" styleClass="btn-secondary" onAction="#onExportCsv"/>
+        <Button text="Export PDF" styleClass="btn-secondary" onAction="#onExportPdf"/>
+        <Button text="+ New Signal" styleClass="btn-primary" onAction="#onCreateSignal"/>
+    </HBox>
+
+    <!-- Table -->
+    <TableView fx:id="signalsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+        <columns>
+            <TableColumn fx:id="colId"         text="ID"         prefWidth="60"/>
+            <TableColumn fx:id="colPair"       text="Pair"       prefWidth="90"/>
+            <TableColumn fx:id="colType"       text="Type"       prefWidth="70"/>
+            <TableColumn fx:id="colStatus"     text="Status"     prefWidth="110"/>
+            <TableColumn fx:id="colEntry"      text="Entry"      prefWidth="110"/>
+            <TableColumn fx:id="colTp"         text="TP"         prefWidth="110"/>
+            <TableColumn fx:id="colSl"         text="SL"         prefWidth="110"/>
+            <TableColumn fx:id="colClose"      text="Close"      prefWidth="110"/>
+            <TableColumn fx:id="colLeverage"   text="Lev"        prefWidth="50"/>
+            <TableColumn fx:id="colConfidence" text="Conf %"     prefWidth="70"/>
+            <TableColumn fx:id="colPnl"        text="P&amp;L %"  prefWidth="80"/>
+            <TableColumn fx:id="colCreated"    text="Created"    prefWidth="130"/>
+            <TableColumn fx:id="colActions"    text="Actions"    prefWidth="130"/>
+        </columns>
+        <placeholder><Label text="No signals found" styleClass="placeholder-label"/></placeholder>
+    </TableView>
+
+    <!-- Pagination -->
+    <HBox alignment="CENTER_RIGHT" spacing="8">
+        <Label fx:id="paginationLabel" text="Page 1" styleClass="status-label"/>
+        <Button text="‹ Prev" fx:id="btnPrev" styleClass="btn-secondary" onAction="#onPrevPage"/>
+        <Button text="Next ›" fx:id="btnNext" styleClass="btn-secondary" onAction="#onNextPage"/>
+    </HBox>
+</VBox>
